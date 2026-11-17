@@ -1,0 +1,409 @@
+:root {
+    --fondo: #080f1c;
+    --texto: #e8f1ff;
+    --suave: #91a5c2;
+    --panel: #101d31;
+    --borde: #263e5d;
+    --acento: #78baff;
+    --brillo: #477cab;
+    --rojo: #ff4d67;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at top, color-mix(in srgb, var(--brillo) 30%, transparent), transparent 60%),
+        var(--fondo);
+    background-attachment: fixed;
+    color: var(--texto);
+}
+
+main {
+    width: 1080px;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.etiqueta {
+    margin: 0;
+    color: var(--suave);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.cabecera::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 5px;
+    margin-bottom: 20px;
+    background: var(--acento);
+}
+
+h1 {
+    margin: 6px 0 0;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: var(--rojo);
+    font-style: italic;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--suave);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+button {
+    padding: 10px 18px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    border-color: var(--acento);
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* zona para los mensajes de carga error y vacio */
+.estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.estado p {
+    margin: 0;
+    color: var(--suave);
+}
+
+.estado.error p {
+    color: var(--rojo);
+}
+
+/* semaforo de salida de la f1 que se enciende luz a luz mientras carga */
+.semaforo {
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #0b1422;
+}
+
+.semaforo span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #22324a;
+}
+
+.cargando .semaforo span {
+    animation: luz 1.5s infinite;
+}
+
+.cargando .semaforo span:nth-child(2) { animation-delay: 0.2s; }
+.cargando .semaforo span:nth-child(3) { animation-delay: 0.4s; }
+.cargando .semaforo span:nth-child(4) { animation-delay: 0.6s; }
+.cargando .semaforo span:nth-child(5) { animation-delay: 0.8s; }
+
+.error .semaforo span {
+    background: var(--rojo);
+    box-shadow: 0 0 12px var(--rojo);
+}
+
+.vacio .semaforo {
+    display: none;
+}
+
+@keyframes luz {
+    0%, 15% {
+        background: #22324a;
+        box-shadow: none;
+    }
+    30%, 80% {
+        background: var(--rojo);
+        box-shadow: 0 0 12px var(--rojo);
+    }
+    100% {
+        background: #22324a;
+        box-shadow: none;
+    }
+}
+
+
+/* colores extra para los mensajes del formulario */
+:root {
+    --verde: #3ddc97;
+    --amarillo: #ffc94d;
+}
+
+.intro {
+    max-width: 560px;
+    margin: 14px 0 0;
+    color: var(--suave);
+    line-height: 1.5;
+}
+
+/* formulario a la izquierda y parrilla a la derecha */
+.columnas {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel,
+.pruebas,
+.estado {
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: 0 4px 0 var(--borde), 0 18px 36px #00000020;
+}
+
+.panel {
+    padding: 24px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    color: var(--suave);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+/* el campo con error se pone en rojo */
+.con-error input,
+.con-error select {
+    border-color: var(--rojo);
+}
+
+.error-campo {
+    margin: 0;
+    color: var(--rojo);
+    font-size: 13px;
+}
+
+.ayuda {
+    margin: 0;
+    color: var(--suave);
+    font-size: 12px;
+}
+
+/* la casilla de las normas en una sola linea */
+.casilla label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.casilla input,
+.pruebas input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    accent-color: var(--acento);
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.principal {
+    align-self: flex-start;
+    padding: 12px 28px;
+    border-color: var(--rojo);
+    background: var(--rojo);
+    font-weight: 700;
+}
+
+/* avisos de exito y error despues de enviar */
+.aviso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid;
+    font-size: 14px;
+}
+
+.aviso p {
+    margin: 0;
+}
+
+.aviso.error {
+    border-color: var(--rojo);
+    background: color-mix(in srgb, var(--rojo) 12%, transparent);
+}
+
+.aviso.exito {
+    border-color: var(--verde);
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+}
+
+/* panel de pruebas con borde discontinuo para que se vea que no es parte de la app */
+.pruebas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    padding: 14px 20px;
+    border-style: dashed;
+    box-shadow: none;
+}
+
+.pruebas label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.pruebas .etiqueta {
+    color: var(--amarillo);
+}
+
+/* lista de inscritos */
+.inscritos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.inscrito {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    border-radius: 10px;
+    background: var(--fondo);
+    animation: aparecer 0.35s ease-out both;
+}
+
+.dorsal {
+    font-family: Consolas, monospace;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.nombre,
+.detalle {
+    margin: 0;
+}
+
+.detalle {
+    color: var(--suave);
+    font-size: 13px;
+}
+
+.actualizando {
+    margin: 0 0 10px;
+    color: var(--suave);
+    font-size: 13px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (max-width: 860px) {
+    .columnas,
+    .fila {
+        grid-template-columns: 1fr;
+    }
+}
+
