@@ -61,6 +61,12 @@
     );
 }
 
+/* bandera de cuadros, los cuadros cogen el color del texto */
+@utility cuadros {
+    background-image: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%);
+    background-size: 2rem 2rem;
+}
+
 @layer base {
     /* los controles nativos (scroll, details) cambian con el tema */
     html {

@@ -44,3 +44,46 @@ export const circuitos = [
     { nombre: "Ricardo Tormo", sitio: "Valencia", km: "4,005", curvas: 14 },
     { nombre: "Los Arcos", sitio: "Navarra", km: "3,933", curvas: 15 }
 ];
+
+export const planes = [
+    {
+        nombre: "Rodaje",
+        precio: 149,
+        para: "Para tu primer track day",
+        incluye: ["Cronómetro y sectores", "Los 6 circuitos cargados", "Historial de 30 días en la app"],
+        destacado: false
+    },
+    {
+        nombre: "Clasificación",
+        precio: 229,
+        para: "Para bajar de verdad",
+        incluye: ["Todo lo de Rodaje", "Delta en directo", "Comparar vueltas sin límite", "Soporte de casco y de salpicadero"],
+        destacado: true
+    },
+    {
+        nombre: "Escudería",
+        precio: 590,
+        para: "Para el equipo o el club",
+        incluye: ["3 aparatos", "Comparar entre pilotos", "Exportar a CSV", "Funda rígida para el paddock"],
+        destacado: false
+    }
+];
+
+export const preguntas = [
+    {
+        pregunta: "¿Vale para moto?",
+        respuesta: "Sí. Con la cinta va en el casco o en la cúpula, y la pantalla se lee con la visera bajada porque los números son muy grandes."
+    },
+    {
+        pregunta: "¿Necesito el móvil en pista?",
+        respuesta: "No. Todo se calcula en el aparato. El móvil solo hace falta luego para ver las vueltas con calma."
+    },
+    {
+        pregunta: "¿Y si llueve?",
+        respuesta: "Es IP67, aguanta lluvia y polvo. Lo que no aguanta es que lo dejes en el coche al sol todo el verano."
+    },
+    {
+        pregunta: "¿Puedo usarlo en carretera?",
+        respuesta: "No lo hemos hecho para eso. Fuera de un circuito cerrado lo único que cronometra es la multa."
+    }
+];
