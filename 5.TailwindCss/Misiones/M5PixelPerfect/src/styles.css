@@ -50,6 +50,26 @@
     --text-gigante--line-height: 0.88;
     --text-titulo: clamp(2.25rem, 7vw, 4rem);
     --text-titulo--line-height: 0.95;
+
+    /* animacion de entrada, al estar en @theme tailwind crea la clase animate-entrada */
+    /* both para que antes de empezar ya este invisible y al acabar se quede como termina */
+    --animate-entrada: entrada 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+    @keyframes entrada {
+        from {
+            opacity: 0;
+            transform: translateY(1.5rem);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* retraso-150 da animation-delay de 150ms, para que las cosas de la portada entren una detras de otra */
+@utility retraso-* {
+    animation-delay: calc(--value(integer) * 1ms);
 }
 
 /* el piano rojo y blanco de los bordes de las curvas */
