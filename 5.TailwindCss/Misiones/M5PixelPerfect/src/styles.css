@@ -1,2 +1,79 @@
 /* en la v4 se importa tailwind desde el css, sin tailwind.config.js */
 @import "tailwindcss";
+
+/* dark: se activa con la clase dark en <html> y no solo con la preferencia del sistema */
+/* asi el boton de la cabecera puede cambiar el tema */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    /* fuentes, se cargan de google fonts en el index.html */
+    /* display es la condensada de los titulos, como los rotulos de los boxes */
+    --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --font-sans: "Barlow", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* tema claro: papel de la hoja de tiempos y tinta */
+    --color-papel: #f3efe6;
+    --color-papel-claro: #fbf9f4;
+    --color-papel-hondo: #e2dccd;
+    --color-tinta: #15171b;
+    --color-grava: #575c65;
+
+    /* tema oscuro: asfalto de noche */
+    --color-asfalto: #0e1013;
+    --color-asfalto-alto: #181b20;
+    --color-asfalto-borde: #2c3139;
+    --color-niebla: #a7aeb9;
+
+    /* rojo del piano de las curvas, el normal para fondo claro y el vivo para oscuro */
+    --color-piano: #c11f19;
+    --color-piano-vivo: #ff6a5f;
+
+    /* colores de los sectores como en las pantallas de tiempos */
+    /* morado es el mejor de todos, verde tu mejor y amarillo mas lento */
+    --color-morado: #6d28d9;
+    --color-morado-vivo: #b99bff;
+    --color-verde: #15803d;
+    --color-verde-vivo: #4ade80;
+    --color-amarillo: #9a5b05;
+    --color-amarillo-vivo: #facc15;
+
+    /* espacio entre secciones, sale py-seccion */
+    --spacing-seccion: 5rem;
+    --spacing-seccion-lg: 8rem;
+
+    /* esquinas casi rectas, nada de tarjetas redonditas de plantilla */
+    --radius-tarjeta: 0.25rem;
+
+    /* titular grande que crece con la pantalla pero sin pasarse */
+    --text-gigante: clamp(3.25rem, 14vw, 8.5rem);
+    --text-gigante--line-height: 0.88;
+    --text-titulo: clamp(2.25rem, 7vw, 4rem);
+    --text-titulo--line-height: 0.95;
+}
+
+/* el piano rojo y blanco de los bordes de las curvas */
+@utility piano {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--color-piano) 0 1rem,
+        var(--color-papel-claro) 1rem 2rem
+    );
+}
+
+@layer base {
+    /* los controles nativos (scroll, details) cambian con el tema */
+    html {
+        color-scheme: light;
+        scroll-behavior: smooth;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    /* que la cabecera fija no tape el titulo al saltar con un enlace */
+    section[id] {
+        scroll-margin-top: 5rem;
+    }
+}

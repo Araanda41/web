@@ -4,9 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ápice, el cronómetro GPS para track days que te dice en qué curva pierdes el tiempo." />
     <title>Ápice · Cronómetro GPS para track days</title>
+
+    <!-- las fuentes que nombro en @theme, si no se cargan tira de las de respaldo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- pongo el tema antes de que pinte react para que no haya un flash blanco -->
+    <!-- si no hay nada guardado sigue la preferencia del sistema -->
+    <script>
+      const temaGuardado = localStorage.getItem("tema");
+      const prefiereOscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+      if (temaGuardado === "oscuro" || (!temaGuardado && prefiereOscuro)) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
   </head>
-  <body>
+  <body class="bg-papel font-sans text-tinta antialiased dark:bg-asfalto dark:text-papel">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

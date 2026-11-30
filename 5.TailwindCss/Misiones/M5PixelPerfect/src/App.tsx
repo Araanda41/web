@@ -1,8 +1,13 @@
+import Cabecera from "./components/Cabecera.tsx";
+
 export default function App() {
-    // de momento solo compruebo que tailwind funciona
     return (
-        <main className="min-h-screen bg-slate-100 p-8">
-            <h1 className="text-4xl font-bold">Ápice</h1>
-        </main>
+        <>
+            <Cabecera />
+            <main className="mx-auto max-w-6xl px-5 py-seccion md:px-8">
+                <h1 className="font-display text-gigante font-bold uppercase">Ápice</h1>
+                <div className="piano mt-8 h-3" aria-hidden="true" />
+            </main>
+        </>
     );
 }
