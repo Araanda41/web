@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Misión M6: Boss Final
 
-## Getting Started
+Web Development I.
 
-First, run the development server:
+Paddock, una app hecha con Next.js 16 y el App Router. Sigue con el tema de las otras misiones, tiene los pilotos de F1 de 2025 sacados de la API de Jolpica como en la M2 y la M3, y un libro de tiempos para apuntar tus vueltas del track day de la M4 con el cronómetro de la M5. Los estilos son con Tailwind v4 y la paleta de la M5.
+
+## Cómo probarlo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Archivos
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- src/app/: las rutas. layout.tsx es el layout raíz, pilotos/ tiene su propio layout, la lista, la ruta dinámica [slug], el error.tsx y el not-found.tsx, y tiempos/ es la página del libro de tiempos.
+- src/app/api/vueltas/: mi API, route.ts con GET y POST y [id]/route.ts con GET y DELETE.
+- src/components/: Cabecera, que es de servidor, y LibroTiempos, que es el único de cliente.
+- src/datos/: el fetch a la API de F1, las vueltas guardadas en memoria, los circuitos y los tipos.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Qué he tenido en cuenta
 
-## Learn More
+- Todo es Server Component menos LibroTiempos, que lleva 'use client' porque tiene useState, useEffect y el formulario, y error.tsx, que Next obliga a que sea de cliente.
+- En la ruta /pilotos/[slug] hago await de params porque en Next 16 es una promesa. Si el piloto no existe llamo a notFound() y sale un 404.
+- El fetch a la API de F1 se hace en el servidor con revalidate de una hora. Si la API falla sale el error.tsx con un botón para reintentar.
+- Mi API devuelve 200 al leer, 201 al crear, 400 si los datos están mal, 404 si la vuelta no existe y 204 al borrar. La usa LibroTiempos con fetch desde la propia app.
 
-To learn more about Next.js, take a look at the following resources:
+## Uso de IA
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+He usado claude para que me ayudase a entender la estructura y a pasar de React con Vite de las otras misiones a Next.js, sobre todo para entender la diferencia entre Server y Client Components y cuándo hace falta 'use client', cómo funcionan las carpetas del App Router con los layouts y la ruta dinámica, y cómo hacer un Route Handler con sus códigos de estado. También para revisar que el build funcionara y que la API devolviera lo que tenía que devolver.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Autopsia
 
-## Deploy on Vercel
+Solo LibroTiempos es de cliente, el resto se pinta en el servidor y no manda JavaScript al navegador. Si pusiera 'use client' en el layout raíz toda la app pasaría a ser de cliente.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Las vueltas están en un array guardado en globalThis y no en un const normal porque Next empaqueta por separado las páginas y la API, y cada una tendría su propia copia. Se pierden al reiniciar el servidor porque no hay base de datos.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La lista de pilotos está en un grupo de rutas (listado) que no cambia la URL, para que su loading.tsx no envuelva también a [slug]. Si no, la ficha empezaría a enviarse antes de saber si el piloto existe y el notFound() no daría un 404 de verdad.
