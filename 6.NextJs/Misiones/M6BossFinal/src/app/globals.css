@@ -1,0 +1,31 @@
+/* igual que en la M5, tailwind v4 se importa desde el css */
+@import "tailwindcss";
+
+@theme {
+    --font-display: "Arial Narrow", "Roboto Condensed", sans-serif;
+    --font-sans: system-ui, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", monospace;
+
+    /* la misma paleta de la M5: papel de la hoja de tiempos y tinta */
+    --color-papel: #f3efe6;
+    --color-papel-claro: #fbf9f4;
+    --color-papel-hondo: #e2dccd;
+    --color-tinta: #15171b;
+    --color-grava: #575c65;
+
+    /* rojo del piano y verde y morado de los sectores */
+    --color-piano: #c11f19;
+    --color-verde: #15803d;
+    --color-morado: #6d28d9;
+
+    --radius-tarjeta: 0.25rem;
+}
+
+/* el piano rojo y blanco de los bordes de las curvas, la misma utilidad de la M5 */
+@utility piano {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--color-piano) 0 1rem,
+        var(--color-papel-claro) 1rem 2rem
+    );
+}
