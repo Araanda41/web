@@ -1,6 +1,5 @@
+import { circuitos } from "./circuitos";
 import type { Vuelta } from "./tipos";
-
-export const circuitos = ["Jarama", "Montmeló", "Jerez", "MotorLand", "Ricardo Tormo"];
 
 // el array vive en globalThis y no en un const del modulo, como dice el tema 6
 // porque next empaqueta por separado las paginas y los route handlers y cada uno tendria su copia
