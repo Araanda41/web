@@ -40,7 +40,11 @@ function limpiarPiloto(p: PilotoApi): Piloto {
 // hace el fetch y devuelve la lista de pilotos, se usa solo desde el servidor
 async function pedir(ruta: string): Promise<Piloto[]> {
     // revalidate: 3600 guarda la respuesta una hora (ISR), la clasificacion de 2025 ya no cambia
-    const respuesta = await fetch(`${urlBase}${ruta}`, { next: { revalidate: 3600 } });
+    // la api da 403 al user-agent que pone node por defecto, por eso mando uno propio
+    const respuesta = await fetch(`${urlBase}${ruta}`, {
+        headers: { "User-Agent": "paddock-m6" },
+        next: { revalidate: 3600 }
+    });
 
     // si la api falla lanzo un error y lo recoge el error.tsx de /pilotos
     if (!respuesta.ok) {
