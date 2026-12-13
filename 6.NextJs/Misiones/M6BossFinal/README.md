@@ -2,7 +2,7 @@
 
 Web Development I.
 
-Paddock, una app hecha con Next.js 16 y el App Router. Sigue con el tema de las otras misiones, tiene los pilotos de F1 de 2025 sacados de la API de Jolpica como en la M2 y la M3, y un libro de tiempos para apuntar tus vueltas del track day de la M4 con el cronómetro de la M5. Los estilos son con Tailwind v4 y la paleta de la M5.
+Paddock, una app hecha con Next.js 16 y el App Router. Sigue con el tema de las otras misiones osea que tiene los pilotos de F1 de 2025 sacados de la API de Jolpica como en la M2 y la M3, y un libro de tiempos para apuntar tus vueltas del track day de la M4 con el cronómetro de la M5. Los estilos son con Tailwind v4 y la paleta de la M5.
 
 ## Cómo probarlo
 
@@ -10,6 +10,8 @@ Paddock, una app hecha con Next.js 16 y el App Router. Sigue con el tema de las 
 npm install
 npm run dev
 ```
+
+Está desplegada en Vercel: <https://paddock-m6.vercel.app>
 
 ## Archivos
 
